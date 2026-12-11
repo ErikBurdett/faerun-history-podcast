@@ -59,6 +59,24 @@ npm run dev
   - target: `/index.html`
   - type: `200 (Rewrite)`
 
+## Google Analytics
+
+Production builds load the Google tag container `GTM-MH6VR8S3` (destination
+`G-P3RVDE21KZ`) from `src/lib/analytics.ts`, not from `index.html`, so the
+consent defaults are set before `gtm.js` runs. It runs by default, with a notice
+in the footer (`src/components/AnalyticsNotice.tsx`): "OK" and "Turn off
+analytics", then an "Analytics preferences" button in the colophon that reopens
+the choice. Turning it off sets `ga-disable-G-P3RVDE21KZ`, denies
+`analytics_storage` and deletes the `_ga` cookies at once; the choice is saved
+under `lichs-tale-analytics`. The container never loads when the browser sends
+Global Privacy Control, and browsers set to a European time zone are asked
+first ("Allow analytics"). `ad_storage`, `ad_user_data` and `ad_personalization`
+are denied, and Google signals and ad personalization are turned off with
+`gtag('set')`. Page views come from the container's enhanced measurement (one
+on load, one per route change); do not add a route tracker. Vite development
+sessions do not load it. Settings inside the container are managed in Google's
+admin, not in this repository.
+
 ## Customize content
 
 - Edit show info (including the host), episodes, and blog posts in `src/data/podcastData.ts`.

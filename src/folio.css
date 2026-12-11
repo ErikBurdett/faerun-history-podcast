@@ -110,6 +110,17 @@
 .footer-platforms { display: grid; gap: .35rem; align-content: start; }
 .colophon { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; color: #b9aa97; }
 .colophon a { white-space: nowrap; }
+.colophon-links { display: flex; align-items: flex-start; gap: 1.2rem; }
+/* Google Analytics notice: a footer row until a choice is saved, then a colophon button. */
+.analytics-choice { display: flex; align-items: center; justify-content: space-between; gap: .9rem 2rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.analytics-choice p { margin: 0; }
+.analytics-choice > div { display: flex; flex-wrap: wrap; gap: .6rem; }
+.analytics-decline { min-height: 43px; padding: .8rem 1.2rem; font: 600 .72rem/1.4 var(--inscription); letter-spacing: .035em; color: #e4d4b5; background: #1c1814; border: 1px solid #9c7b46; cursor: pointer; }
+.analytics-decline:hover { color: var(--gold); border-color: var(--gold); }
+.analytics-choice .gilt-button { cursor: pointer; }
+.analytics-preferences { padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+.analytics-preferences:hover { color: var(--gold); }
+@media print { .analytics-choice, .analytics-preferences { display: none; } }
 @media (max-width: 760px) {
   .top-link, .wide-menu { display: none; }
   .small-menu { display: flex; }
@@ -121,6 +132,7 @@
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .colophon { display: block; }
   .colophon p { margin-bottom: .5rem; }
+  .analytics-choice { flex-direction: column; align-items: flex-start; }
   .game-grid { grid-template-columns: 1fr; }
   .card-shelf { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 1.6rem; }
 }
